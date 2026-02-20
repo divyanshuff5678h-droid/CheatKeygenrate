@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Key Generator</title>
+
+<style>
+body{
+    background:#000;
+    font-family:Arial;
+    text-align:center;
+    color:white;
+    padding-top:60px;
+}
+
+.box{
+    width:350px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px cyan;
+    background:#111;
+}
+
+h1{
+    color:#00ffff;
+}
+
+.key{
+    margin:20px 0;
+    font-size:22px;
+    letter-spacing:2px;
+    color:#00ffcc;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+the.gen{
+    background:#00ffff;
+    color:black;
+}
+
+.copy{
+    background:#ff00aa;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>KEY GENERATOR</h1>
+
+<div class="key" id="key">Click Generate</div>
+
+<button class="gen" onclick="generateKey()">Generate Key</button>
+<button class="copy" onclick="copyKey()">Copy Key</button>
+
+</div>
+
+<script>
+
+function generateKey(){
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let key = "";
+
+    for(let i=0;i<16;i++){ 
+        key += chars.charAt(Math.floor(Math.random()*chars.length)); 
+        if((i+1)%4==0 && i!=15) key += "-";
+    }
+
+    document.getElementById("key").innerText = key;
+}
+
+function copyKey(){
+    let key = document.getElementById("key").innerText;
+    navigator.clipboard.writeText(key);
+    alert("Key Copied!");
+}
+
+</script>
+
+</body>
+</html>
